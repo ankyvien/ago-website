@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AGO Herbal Fertility System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --bg: #050816;
+      --bg-soft: #0b1220;
+      --card: #0f172a;
+      --card-soft: #020617;
+      --accent: #10b981;
+      --accent-soft: rgba(16,185,129,0.12);
+      --accent-strong: #22c55e;
+      --text-main: #e5e7eb;
+      --text-muted: #9ca3af;
+      --border-subtle: #1f2937;
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --shadow-soft: 0 18px 40px rgba(0,0,0,0.65);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      background:
+        radial-gradient(circle at top, rgba(56,189,248,0.25), transparent 55%),
+        radial-gradient(circle at 20% 80%, rgba(52,211,153,0.16), transparent 55%),
+        #020617;
+      color:var(--text-main);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{text-decoration:none;color:inherit}
+    img{max-width:100%;display:block}
+    header{
+      position:sticky;
+      top:0;
+      z-index:40;
+      background:linear-gradient(to bottom, rgba(15,23,42,0.92), rgba(15,23,42,0.78), transparent);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(148,163,184,0.35);
+    }
+    .container{max-width:1120px;margin:0 auto;padding:0 20px}
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 0;
+      gap:14px;
+    }
+    .logo{
+      font-weight:700;
+      font-size:18px;
+      letter-spacing:0.16em;
+      text-transform:uppercase;
+      color:var(--accent-strong);
+    }
+    .nav-links{
+      display:flex;
+      gap:22px;
+      font-size:13px;
+      flex-wrap:wrap;
+      color:var(--text-muted);
+    }
+    .nav-links a{
+      padding:4px 0;
+      border-bottom:1px solid transparent;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
+    }
+    .nav-links a:hover{
+      border-color:var(--accent);
+      color:#f9fafb;
+    }
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      padding:10px 18px;
+      border-radius:999px;
+      font-size:14px;
+      font-weight:600;
+      border:none;
+      cursor:pointer;
+      transition:all .18s ease-out;
+    }
+    .btn-primary{
+      background:linear-gradient(135deg,#22c55e,#4ade80);
+      color:#022c22;
+      box-shadow:0 16px 40px rgba(34,197,94,0.5);
+    }
+    .btn-primary:hover{
+      transform:translateY(-1px) scale(1.01);
+      box-shadow:0 20px 50px rgba(34,197,94,0.65);
+    }
+    .tag{
+      display:inline-flex;
+      align-items:center;
+      padding:4px 12px;
+      border-radius:999px;
+      background:rgba(15,23,42,0.9);
+      border:1px solid rgba(148,163,184,0.6);
+      color:var(--text-muted);
+      font-size:11px;
+      font-weight:500;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      margin-bottom:12px;
+    }
+    main{padding-bottom:72px}
+
+    /* HERO */
+    #hero{padding:40px 0 44px}
+    .hero-inner{
+      display:grid;
+      grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+      gap:34px;
+      align-items:center;
+    }
+    .hero-title{
+      font-size:34px;
+      font-weight:700;
+      margin-bottom:14px;
+      color:#f9fafb;
+      letter-spacing:0.02em;
+    }
+    .hero-sub{
+      font-size:15px;
+      color:var(--text-muted);
+      margin-bottom:20px;
+      max-width:520px;
+    }
+    .hero-highlight{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      font-size:11px;
+      color:#e5e7eb;
+      margin-top:12px;
+    }
+    .hero-highlight span{
+      padding:5px 10px;
+      border-radius:999px;
+      background:rgba(15,23,42,0.7);
+      border:1px solid rgba(55,65,81,0.9);
+    }
+    .hero-card{
+      background:radial-gradient(circle at 0 0, rgba(56,189,248,0.3), transparent 60%),
+                 radial-gradient(circle at 100% 100%, rgba(45,212,191,0.32), transparent 55%),
+                 linear-gradient(145deg,#020617,#020617);
+      border-radius:var(--radius-xl);
+      padding:20px 18px 16px;
+      box-shadow:var(--shadow-soft);
+      border:1px solid rgba(148,163,184,0.4);
+    }
+    .hero-card img{
+      border-radius:18px;
+      box-shadow:0 24px 45px rgba(0,0,0,0.7);
+    }
+    .hero-note{
+      font-size:11px;
+      color:var(--text-muted);
+      margin-top:10px;
+    }
+
+    /* Sections */
+    .section{padding:32px 0}
+    .section-header{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      margin-bottom:22px;
+      gap:14px;
+    }
+    .section-title{
+      font-size:22px;
+      font-weight:700;
+      color:#f9fafb;
+    }
+    .section-sub{
+      font-size:13px;
+      color:var(--text-muted);
+      max-width:520px;
+    }
+
+    /* WHO IT'S FOR */
+    .cond-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:18px;
+      margin-top:12px;
+    }
+    .cond-card{
+      background:radial-gradient(circle at top, rgba(30,64,175,0.35), transparent 55%),
+                 var(--card);
+      border-radius:var(--radius-lg);
+      padding:14px 13px 12px;
+      box-shadow:var(--shadow-soft);
+      font-size:12px;
+      color:var(--text-muted);
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      border:1px solid rgba(30,64,175,0.55);
+    }
+    .cond-card:nth-child(2n){
+      background:radial-gradient(circle at top, rgba(34,197,94,0.24), transparent 55%),
+                 var(--card);
+      border-color:rgba(34,197,94,0.55);
+    }
+    .cond-title{
+      font-size:14px;
+      font-weight:600;
+      color:#e5e7eb;
+    }
+    .cond-tag{
+      font-size:11px;
+      padding:3px 9px;
+      border-radius:999px;
+      background:rgba(15,23,42,0.85);
+      color:var(--accent-strong);
+      align-self:flex-start;
+      font-weight:500;
+      border:1px solid rgba(34,197,94,0.5);
+    }
+
+    /* Product grid */
+    .product-grid{
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:18px;
+    }
+    .product-card{
+      background:radial-gradient(circle at top, rgba(56,189,248,0.25), transparent 60%),
+                 var(--card-soft);
+      border-radius:var(--radius-lg);
+      padding:13px 13px 12px;
+      box-shadow:var(--shadow-soft);
+      display:flex;
+      flex-direction:column;
+      height:100%;
+      border:1px solid rgba(148,163,184,0.45);
+      transition:transform .18s ease-out, box-shadow .18s ease-out, border-color .18s ease-out;
+    }
+    .product-card:hover{
+      transform:translateY(-3px);
+      box-shadow:0 28px 60px rgba(0,0,0,0.85);
+      border-color:rgba(34,197,94,0.7);
+    }
+    .product-media{
+      border-radius:14px;
+      overflow:hidden;
+      margin-bottom:10px;
+      background:radial-gradient(circle at 0 0, rgba(59,130,246,0.5), transparent 60%),
+                 #020617;
+    }
+    .pill{
+      font-size:11px;
+      padding:3px 9px;
+      border-radius:999px;
+      background:rgba(15,23,42,0.9);
+      color:var(--accent-strong);
+      font-weight:600;
+      display:inline-block;
+      margin-bottom:4px;
+      border:1px solid rgba(34,197,94,0.6);
+    }
+    .product-name{
+      font-size:14px;
+      font-weight:600;
+      margin-bottom:3px;
+      color:#f9fafb;
+    }
+    .product-target{
+      font-size:12px;
+      color:var(--text-muted);
+      margin-bottom:6px;
+    }
+    .product-copy{
+      font-size:12px;
+      color:#e5e7eb;
+      flex:1;
+    }
+
+    /* Quality */
+    .quality-grid{
+      display:grid;
+      grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);
+      gap:24px;
+      align-items:flex-start;
+    }
+    .quality-list{
+      font-size:13px;
+      color:var(--text-muted);
+      display:grid;
+      gap:7px;
+      margin:10px 0 16px;
+      padding-left:18px;
+    }
+    .quality-list li{list-style:disc}
+    .badge-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      font-size:11px;
+      margin-top:6px;
+    }
+    .badge{
+      padding:4px 9px;
+      border-radius:999px;
+      border:1px solid rgba(148,163,184,0.55);
+      background:rgba(15,23,42,0.85);
+      color:var(--text-muted);
+    }
+    .badge strong{color:var(--accent-strong);}
+    .quality-card{
+      background:radial-gradient(circle at top, rgba(52,211,153,0.25), transparent 60%),
+                 var(--card-soft);
+      border-radius:var(--radius-lg);
+      padding:12px 12px 11px;
+      box-shadow:var(--shadow-soft);
+      border:1px solid rgba(34,197,94,0.55);
+    }
+    .quality-card img{
+      border-radius:12px;
+      box-shadow:0 22px 50px rgba(0,0,0,0.8);
+    }
+    .disclaimer{
+      font-size:11px;
+      color:var(--text-muted);
+      margin-top:10px;
+    }
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero-inner{grid-template-columns:1fr}
+      .quality-grid{grid-template-columns:1fr}
+      .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .cond-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media (max-width:640px){
+      .nav{
+        flex-direction:column;
+        align-items:flex-start;
+      }
+      .product-grid{grid-template-columns:1fr}
+      .cond-grid{grid-template-columns:1fr}
+      .hero-title{font-size:26px}
+      .container{padding:0 16px}
+    }
+
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="logo">AGO Fertility Herbs</div>
+    <nav class="nav-links">
+      <a href="#hero">Home</a>
+      <a href="#who">Who it is for</a>
+      <a href="#products">Products</a>
+      <a href="#quality">Quality &amp; Safety</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container hero-inner">
+      <div>
+        <div class="tag">Natural herbal fertility support from Vietnam</div>
+        <h1 class="hero-title">Herbal programs to support natural conception and reproductive health</h1>
+        <p class="hero-sub">
+          AGO formulas are developed from Vietnamese and Asian medicinal herbs to support hormone balance,
+          ovarian and testicular function, and a healthy uterine environment – for couples who still hope to
+          conceive naturally.
+        </p>
+        <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+          View AGO product line
+        </button>
+        <div class="hero-highlight">
+          <span>Herbal – non-hormonal</span>
+          <span>Made in FDA-registered facility</span>
+          <span>GMP-oriented quality control</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <!-- Hero image: AGO Mom -->
+        <img src="ago-mom.jpg" onerror="this.onerror=null;this.src='images/ago-mom.jpg';" alt="AGO Mom fertility herbal supplement box and bottle" />
+        <p class="hero-note">
+          AGO Mom – core formula to support egg quality, uterine lining and healthy hormone balance in women of reproductive age.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section id="who" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Who AGO is built for</h2>
+          <p class="section-sub">
+            AGO does not replace medical treatment, but it is designed around the situations we meet most often
+            in couples trying to conceive in their 30s and 40s.
+          </p>
+        </div>
+      </div>
+
+      <div class="cond-grid">
+        <article class="cond-card">
+          <div class="cond-title">PCOS and irregular ovulation</div>
+          <p>
+            Women with polycystic ovary syndrome, long or unpredictable cycles, or anovulation who want to support
+            natural cycle rhythm and ovulation.
+          </p>
+          <span class="cond-tag">Cycle and hormone support</span>
+        </article>
+
+        <article class="cond-card">
+          <div class="cond-title">Fibroids and ovarian cysts</div>
+          <p>
+            Women diagnosed with fibroids or ovarian cysts who are managing these with their doctor and want
+            gentle herbal support for pelvic circulation and comfort.
+          </p>
+          <span class="cond-tag">Uterine environment</span>
+        </article>
+
+        <article class="cond-card">
+          <div class="cond-title">Hormonal and menstrual imbalance</div>
+          <p>
+            Women with painful, heavy, very light or dark periods, PMS, perimenopausal symptoms or suspected
+            estrogen–progesterone imbalance who want to regulate their cycle naturally.
+          </p>
+          <span class="cond-tag">Hormone and period balance</span>
+        </article>
+
+        <article class="cond-card">
+          <div class="cond-title">Male sexual function and sperm quality</div>
+          <p>
+            Men with low sperm count or motility, reduced libido, erectile concerns or fatigue who want herbal support
+            for testicular function and sexual performance.
+          </p>
+          <span class="cond-tag">Male fertility and performance</span>
+        </article>
+
+        <article class="cond-card">
+          <div class="cond-title">Tubal factor and pelvic history</div>
+          <p>
+            Women with a history of pelvic infection, surgery or partial tube blockage who are under medical care
+            but also want to optimise pelvic blood flow and inflammation.
+          </p>
+          <span class="cond-tag">Pelvic health support</span>
+        </article>
+
+        <article class="cond-card">
+          <div class="cond-title">History of miscarriage</div>
+          <p>
+            Women who have experienced one or more miscarriages and want to focus on building a stronger internal
+            environment before trying to conceive again, together with their doctor.
+          </p>
+          <span class="cond-tag">Pre-conception care</span>
+        </article>
+
+        <article class="cond-card">
+          <div class="cond-title">Advanced maternal age</div>
+          <p>
+            Women in their late 30s and 40s who still have a menstrual cycle and want to support egg quality,
+            uterine lining and general health before or alongside IVF.
+          </p>
+          <span class="cond-tag">35+ and trying to conceive</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">AGO herbal product line</h2>
+          <p class="section-sub">
+            Each formula is built around traditional medicinal herbs combined with vitamins and minerals, tailored for
+            specific reproductive needs in men and women.
+          </p>
+        </div>
+      </div>
+
+      <div class="product-grid">
+        <!-- AGO Dad -->
+        <article class="product-card">
+          <div class="product-media">
+            <img src="ago-dad.jpg" onerror="this.onerror=null;this.src='images/ago-dad.jpg';" alt="AGO Dad ingredients and packaging" />
+          </div>
+          <span class="pill">Men · Sperm health</span>
+          <h3 class="product-name">AGO Dad</h3>
+          <p class="product-target">Supports sperm parameters and overall male vitality.</p>
+          <p class="product-copy">
+            Contains herbs such as Lycium chinense, Schisandra chinensis, Cuscuta sinensis and Plantago seeds
+            traditionally used to nourish kidney jing, support sperm production and antioxidant protection.
+          </p>
+        </article>
+
+        <!-- AGO Men -->
+        <article class="product-card">
+          <div class="product-media">
+            <img src="ago-men.jpg" onerror="this.onerror=null;this.src='images/ago-men.jpg';" alt="AGO Men ingredients and box" />
+          </div>
+          <span class="pill">Men · Performance</span>
+          <h3 class="product-name">AGO Men</h3>
+          <p class="product-target">Supports erectile function, stamina and libido.</p>
+          <p class="product-copy">
+            Formulated with Plantain seed, Cuscuta sinensis, Lycium chinense, Schisandra and other tonic
+            ingredients to help maintain healthy circulation and male sexual function.
+          </p>
+        </article>
+
+        <!-- AGO Oyster -->
+        <article class="product-card">
+          <div class="product-media">
+            <img src="ago-oyster.jpg" onerror="this.onerror=null;this.src='images/ago-oyster.jpg';" alt="AGO Oyster marine extract formula" />
+          </div>
+          <span class="pill">Men · Minerals</span>
+          <h3 class="product-name">AGO Oyster</h3>
+          <p class="product-target">Oyster and marine extracts for zinc and amino acid support.</p>
+          <p class="product-copy">
+            Combines fresh sea oyster extract with cistanche, epimedium, astragalus and marine ingredients such as
+            seahorse and sea cucumber to support testosterone production and sperm health.
+          </p>
+        </article>
+
+        <!-- Xmen Herblux -->
+        <article class="product-card">
+          <div class="product-media">
+            <img src="xmen-herblux.jpg" onerror="this.onerror=null;this.src='images/xmen-herblux.jpg';" alt="Xmen Herblux capsules and herbal ingredients" />
+          </div>
+          <span class="pill">Men · Advanced support</span>
+          <h3 class="product-name">Xmen Herblux</h3>
+          <p class="product-target">Herbal complex for energy, libido and testicular function.</p>
+          <p class="product-copy">
+            Features Curculigo orchioides, Ophiocordyceps sinensis, Epimedium and Allium tuberosum – a classic
+            combination in Asian medicine to support yang, circulation and male reproductive health.
+          </p>
+        </article>
+
+        <!-- AGO Mom -->
+        <article class="product-card">
+          <div class="product-media">
+            <img src="ago-mom.jpg" onerror="this.onerror=null;this.src='images/ago-mom.jpg';" alt="AGO Mom herbal fertility supplement" />
+          </div>
+          <span class="pill">Women · Egg quality</span>
+          <h3 class="product-name">AGO Mom</h3>
+          <p class="product-target">Supports egg quality, ovulation and uterine lining.</p>
+          <p class="product-copy">
+            Includes ginseng, Lycium chinense, Angelica sinensis, Morinda officinalis, Cuscuta, vitamins (E, folate)
+            and trace minerals such as zinc and selenium yeast to support female reproductive function.
+          </p>
+        </article>
+
+        <!-- AGO Tumor -->
+        <article class="product-card">
+          <div class="product-media">
+            <img src="ago-tumor.jpg" onerror="this.onerror=null;this.src='images/ago-tumor.jpg';" alt="AGO Tumor herbal ingredients for uterus support" />
+          </div>
+          <span class="pill">Women · Uterine health</span>
+          <h3 class="product-name">AGO Tumor</h3>
+          <p class="product-target">Herbal formula used to support a healthy uterus and pelvic circulation.</p>
+          <p class="product-copy">
+            Contains Crinum latifolium, Scutellaria barbata, Hedyotis diffusa and Schisandra – herbs traditionally
+            used in Vietnam and Asia to regulate blood stasis and support uterine tissue health.
+          </p>
+        </article>
+
+        <!-- AGO Eva -->
+        <article class="product-card">
+          <div class="product-media">
+            <img src="ago-eva.jpg" onerror="this.onerror=null;this.src='images/ago-eva.jpg';" alt="AGO Eva ingredients and packaging" />
+          </div>
+          <span class="pill">Women · Hormone balance</span>
+          <h3 class="product-name">AGO Eva</h3>
+          <p class="product-target">Supports menstrual regularity and pelvic comfort.</p>
+          <p class="product-copy">
+            Built from herbs such as Cortex Phellodendri, Cyperi rhizome, Leonurus and Clerodendrum species to help
+            regulate liver qi, relieve stagnation and support a calmer menstrual cycle.
+          </p>
+        </article>
+
+        <!-- Eva Herblux -->
+        <article class="product-card">
+          <div class="product-media">
+            <img src="eva-herblux.jpg" onerror="this.onerror=null;this.src='images/eva-herblux.jpg';" alt="Eva Herblux bottle and herbal ingredients" />
+          </div>
+          <span class="pill">Women · Ovarian support</span>
+          <h3 class="product-name">Eva Herblux</h3>
+          <p class="product-target">Herbal blend for ovarian and endocrine support.</p>
+          <p class="product-copy">
+            Combines Clerodendrum fragrans, Cyperus rotundus, Leonurus japonicus and Ophiocordyceps to support
+            circulation, endocrine function and overall vitality in women.
+          </p>
+        </article>
+
+        <!-- AGO Women -->
+        <article class="product-card">
+          <div class="product-media">
+            <img src="ago-women.jpg" onerror="this.onerror=null;this.src='images/ago-women.jpg';" alt="AGO Women ingredients and bottle" />
+          </div>
+          <span class="pill">Women · Endocrine balance</span>
+          <h3 class="product-name">AGO Women</h3>
+          <p class="product-target">Supports female hormone balance and blood nourishment.</p>
+          <p class="product-copy">
+            Features Paeonia, Cyperus, Rehmannia, Dioscorea, Cornus officinalis and other classic herbs to nourish
+            blood and yin, helping women with fatigue, irregular cycles or perimenopausal symptoms.
+          </p>
+        </article>
+
+        <!-- AGO Mama -->
+        <article class="product-card">
+          <div class="product-media">
+            <img src="ago-mama.jpg" onerror="this.onerror=null;this.src='images/ago-mama.jpg';" alt="AGO Mama prenatal supplement for pregnant women" />
+          </div>
+          <span class="pill">Pregnancy · Micronutrients</span>
+          <h3 class="product-name">AGO Mama</h3>
+          <p class="product-target">Vitamin and mineral support during pregnancy.</p>
+          <p class="product-copy">
+            Provides calcium, vitamin D3 and key nutrients to support bone health and overall wellbeing for women
+            during pregnancy, to be used under guidance of a healthcare professional.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALITY & SAFETY -->
+  <section id="quality" class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">Quality and safety</h2>
+          <p class="section-sub">
+            AGO products are manufactured in Vietnam in a facility registered with the U.S. Food and Drug
+            Administration (FDA) as a food and dietary supplement factory and operated according to GMP principles.
+            Each batch is monitored to help support safety and consistency.
+          </p>
+        </div>
+      </div>
+
+      <div class="quality-grid">
+        <div>
+          <h3 style="font-size:16px;font-weight:700;margin-bottom:8px;">Manufacturing and testing</h3>
+          <ul class="quality-list">
+            <li>Produced in an FDA food facility–registered factory in Hai Phong, Vietnam.</li>
+            <li>Manufactured according to GMP and Annex 7–aligned procedures for dietary supplements.</li>
+            <li>Raw herbal materials sourced from trusted farms and inspected for identity and quality.</li>
+            <li>Finished products are checked for heavy metals, microbial contamination and basic pesticide residues where required.</li>
+            <li>Non-hormonal formulas – no synthetic estrogen, progesterone or androgens are added.</li>
+          </ul>
+          <div class="badge-row">
+            <span class="badge">FDA food facility registration</span>
+            <span class="badge">GMP-oriented production</span>
+            <span class="badge">Herbal and micronutrient based</span>
+            <span class="badge">No steroids or infertility drugs</span>
+          </div>
+          <p class="disclaimer">
+            FDA facility registration and GMP production relate to manufacturing quality and do not mean the FDA
+            has evaluated or approved these products to diagnose, treat, cure or prevent any disease. Results and
+            tolerance may vary between individuals. Always discuss supplements with your own doctor, especially when
+            you are pregnant, breastfeeding or using prescription medicine.
+          </p>
+        </div>
+
+        <div class="quality-card">
+          <!-- FDA certificate image -->
+          <img src="fda-2025.jpg" onerror="this.onerror=null;this.src='images/fda-2025.jpg';" alt="FDA Food Facility Registration certificate for Bach Thao Duoc Factory Joint Stock Company" />
+          <p class="disclaimer">
+            2025 FDA Food Facility Registration certificate listing AGO Dad, AGO Men, AGO Mom, AGO Tumor, AGO Eva
+            and AGO Oyster as registered dietary supplement categories.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- SUPPORT SECTION -->
+<footer style="
+    margin-top:40px;
+    padding:20px;
+    background:#f1f5f9;
+    border-top:1px solid #d1d5db;
+    font-family:system-ui, sans-serif;
+">
+  <div style="
+      max-width:1120px;
+      margin:auto;
+      text-align:center;
+      color:#1f2937;
+  ">
+    <p style="font-size:14px; font-weight:600; margin-bottom:4px;">
+      Support Specialist: <span style="color:#0f766e;">Jennifer Lee</span>
+    </p>
+    <p style="font-size:14px;">
+      WhatsApp 1:1 Support:
+      <a href="https://wa.me/84335293359"
+         style="color:#0f766e; font-weight:600; text-decoration:none;">
+         +84 335 293 359
+      </a>
+    </p>
+  </div>
+</footer>
+</body>
+
+</html>
